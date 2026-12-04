@@ -35,12 +35,16 @@ defmodule ObscuraxTest do
 
     # Interception now covers the document request, so answering from the same
     # process that awaits goto would deadlock. Drive the navigation from here
-    # and answer the intercepts as they arrive.
+    # and fulfil it with local markup, which keeps the test off the network and
+    # independent of what the target site happens to serve.
     :ok = Obscurax.Nif.page_enable_interception(page.ref, self())
     goto_id = Obscurax.Nif.page_goto(page.ref, "https://example.com")
 
     assert_receive {:obscurax_intercept, ref, %{resource_type: "Document"}}, 5_000
-    assert :ok = Obscurax.reply_intercept(page, ref, :continue)
+
+    assert :ok =
+             Obscurax.reply_intercept(page, ref, {:fulfill, 200, %{}, "<p>mocked</p>"})
+
     assert_receive {:obscurax_result, ^goto_id, :ok}, 10_000
 
     Obscurax.Page.close(page)

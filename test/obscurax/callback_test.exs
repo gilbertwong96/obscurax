@@ -3,6 +3,10 @@ defmodule Obscurax.CallbackTest do
 
   alias Obscurax.Nif
 
+  # No scripts and no subresources: a page that asks for nothing the test did
+  # not ask for itself, so interception only ever sees the requests under test.
+  @fixture_html "<!doctype html><title>Intercepted</title><p>fixture</p>"
+
   setup do
     {:ok, browser} = Nif.browser_new(%{})
     {:ok, page} = Nif.browser_new_page(browser, self())
@@ -12,7 +16,10 @@ defmodule Obscurax.CallbackTest do
 
   defp await_goto(page, url) do
     id = Nif.page_goto(page, url)
+    await_result(id)
+  end
 
+  defp await_result(id) do
     receive do
       {:obscurax_result, ^id, :ok} -> :ok
       {:obscurax_result, ^id, :error, msg} -> flunk("goto failed: #{msg}")
@@ -21,26 +28,23 @@ defmodule Obscurax.CallbackTest do
     end
   end
 
-  # obscura intercepts the main document request, so the navigation itself
-  # arrives as an intercept the page thread waits on before it can reply. Start
-  # the navigation, continue the document request, and leave intercepts that
-  # belong to the test's own fetch in the mailbox.
-  defp goto_continuing_document(page, url) do
+  # Answer the navigation's own document request with local markup, so a test
+  # never depends on what a live site happens to serve. Anything the page would
+  # have asked for on its own is gone with it; the intercepts left in the
+  # mailbox are the ones the test's own fetch started.
+  defp goto_fulfilling_document(page, url) do
     id = Nif.page_goto(page, url)
-    continue_document_until_result(page, id)
-  end
 
-  defp continue_document_until_result(page, id) do
     receive do
-      {:obscurax_result, ^id, :ok} ->
-        :ok
-
-      {:obscurax_result, ^id, :error, msg} ->
-        flunk("goto failed: #{msg}")
-
       {:obscurax_intercept, ref, %{resource_type: "Document"}} ->
-        :ok = Nif.reply_intercept(page, ref, :continue)
-        continue_document_until_result(page, id)
+        :ok =
+          Nif.reply_intercept(
+            page,
+            ref,
+            {:fulfill, 200, %{"content-type" => "text/html"}, @fixture_html}
+          )
+
+        await_result(id)
     after
       30_000 -> flunk("goto timed out")
     end
@@ -59,7 +63,7 @@ defmodule Obscurax.CallbackTest do
        %{page: page} do
     :ok = Nif.page_enable_interception(page, self())
 
-    goto_continuing_document(page, "https://example.com")
+    :ok = goto_fulfilling_document(page, "https://example.com")
 
     {:ok, _} =
       Nif.page_evaluate(page, "fetch('/').then(r => r.status).catch(e => 'err:' + e)")
@@ -73,7 +77,7 @@ defmodule Obscurax.CallbackTest do
   test "enable_interception reports the request headers the page set", %{page: page} do
     :ok = Nif.page_enable_interception(page, self())
 
-    goto_continuing_document(page, "https://example.com")
+    :ok = goto_fulfilling_document(page, "https://example.com")
 
     {:ok, _} =
       Nif.page_evaluate(
@@ -84,14 +88,14 @@ defmodule Obscurax.CallbackTest do
     assert_receive {:obscurax_intercept, ref, %{headers: headers}}, 10_000
     assert headers["x-test"] == "yes"
 
-    :ok = Nif.reply_intercept(page, ref, :continue)
+    :ok = Nif.reply_intercept(page, ref, {:fulfill, 200, %{}, "ok"})
   end
 
   test "reply_intercept {:fulfill, ...} delivers the mocked status and body",
        %{page: page} do
     :ok = Nif.page_enable_interception(page, self())
 
-    goto_continuing_document(page, "https://example.com")
+    :ok = goto_fulfilling_document(page, "https://example.com")
 
     {:ok, _} =
       Nif.page_evaluate(
