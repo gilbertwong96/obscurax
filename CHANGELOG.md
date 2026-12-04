@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+
+- Upgraded the bundled browser engine to obscura v0.2.8 (147 upstream commits). Canvas2D composites in straight-alpha RGBA like Chromium, so `getImageData` now returns `[255,0,0,128]` where a half-alpha fill used to give `[128,0,0,64]`. Classic scripts in a child frame keep their owning document's execution state, including `currentScript` and `document.write()`, and the navigation deadline now also bounds blocking inline-script execution instead of letting a page hang past it.
+- Stealth mode sends client hints that match an overridden user agent, while an explicitly supplied header still wins. Whether this changes how sites detect the engine has not been verified.
+
+### Notes
+
+- The upstream WebGL 1 preview is a separate Linux x86-64 archive: it needs the `native-webgl` build feature and `OBSCURA_WEBGL_ENABLE=1`. These precompiled NIFs do not enable it, so `canvas.getContext("webgl")` keeps returning `nil`.
+- The `lru` and `quinn-proto` advisories upstream patched do not reach this crate: `lru` is absent from the lockfile, and `quinn-proto` is an optional HTTP/3 dependency of `reqwest` that neither obscura nor this crate enables.
+
 ## 0.3.1 - 2026-11-16
 
 ### Changed
