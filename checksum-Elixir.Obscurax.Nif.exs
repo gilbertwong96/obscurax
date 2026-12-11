@@ -1,6 +1,6 @@
 %{
-  "libobscurax-v0.3.2-nif-2.17-aarch64-apple-darwin.so.tar.gz" => "sha256:6253d89db85a7eaef79c67217386bf53652ce2c0e3120c39f931f9c54dccbb39",
-  "libobscurax-v0.3.2-nif-2.17-aarch64-unknown-linux-gnu.so.tar.gz" => "sha256:3c122122e7d2923f75d40e2e14b389376b63b266b5fdabf05b365bdaa0cae448",
-  "libobscurax-v0.3.2-nif-2.17-x86_64-unknown-linux-gnu.so.tar.gz" => "sha256:cf1c5ad28e6c2e16d171dbe3cafee7823f3fe45b07c78dfb5537bcb133371dc9",
-  "obscurax-v0.3.2-nif-2.17-x86_64-pc-windows-msvc.dll.tar.gz" => "sha256:6643382ee8f1962e1c81f07dc9667f4dd481ffe60386da3c260687f06daff48b"
+  "libobscurax-v0.3.3-nif-2.17-aarch64-apple-darwin.so.tar.gz" => "sha256:ce87a22c1fa52cdd6485344b8c543e3b39a25162ff911f7829a1c75e80c00002",
+  "libobscurax-v0.3.3-nif-2.17-aarch64-unknown-linux-gnu.so.tar.gz" => "sha256:a1fb21d079d619336093b4abbacc96cea51ab8a0bd8ebc791b01bff589bf53e6",
+  "libobscurax-v0.3.3-nif-2.17-x86_64-unknown-linux-gnu.so.tar.gz" => "sha256:d301fcad4d55ffce898471dda18cee2a9aace91cd8aadb608b3ca981fca3cb2c",
+  "obscurax-v0.3.3-nif-2.17-x86_64-pc-windows-msvc.dll.tar.gz" => "sha256:bd26b0f72a117173a91217dd6ca99acbf40a942a408f66976d4ab20413bd04fe"
 }
