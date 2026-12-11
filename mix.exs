@@ -74,10 +74,15 @@ defmodule Obscurax.MixProject do
 
   defp docs do
     [
-      main: "Obscurax",
+      main: "readme",
       source_url: @source_url,
       source_ref: "v#{@version}",
-      extras: ["README.md", "CHANGELOG.md", "LICENSE", "AGENTS.md"],
+      extras: [
+        {"README.md", title: "Overview"},
+        "CHANGELOG.md",
+        "LICENSE",
+        "AGENTS.md"
+      ],
       groups_for_modules: [
         API: [Obscurax, Obscurax.Browser, Obscurax.Page, Obscurax.CookieStore],
         Internal: [Obscurax.Callback, Obscurax.Interceptor, Obscurax.Error]
