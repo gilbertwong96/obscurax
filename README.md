@@ -136,7 +136,7 @@ Mock a whole page without leaving Elixir:
 
 ### Browser and pages
 
-- `Obscurax.Browser.new/1` — `:stealth`, `:proxy`, `:user_agent`, `:storage_dir`, `:allow_file_access`
+- `Obscurax.Browser.new/1` — `:stealth`, `:stealth_platform`, `:proxy`, `:user_agent`, `:storage_dir`, `:allow_file_access`
 - `Obscurax.Browser.new_page/1` — one OS thread and V8 isolate per page
 - `Obscurax.Browser.cookies/1` — the browser-wide cookie store
 

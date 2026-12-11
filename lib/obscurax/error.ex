@@ -15,6 +15,7 @@ defmodule Obscurax.Error do
   | `:js_eval`           | `expression`                            |
   | `:no_page`           | *(empty)*                               |
   | `:page_closed`       | *(empty)*                               |
+  | `:invalid_proxy`     | *(empty)*                               |
   | `:internal`          | *(empty)*                               |
 
   All context keys are atoms. Fields not relevant to a given `kind` are `nil`.
@@ -27,6 +28,7 @@ defmodule Obscurax.Error do
           | :element_not_found
           | :no_page
           | :page_closed
+          | :invalid_proxy
           | :internal
 
   @type context :: %{

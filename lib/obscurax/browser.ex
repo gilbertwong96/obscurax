@@ -9,7 +9,16 @@ defmodule Obscurax.Browser do
   ## Options
 
     * `:stealth` — enable stealth mode (default: `false`)
-    * `:proxy` — proxy URL string, e.g. `"socks5://127.0.0.1:1080"`
+    * `:stealth_platform` — the OS family the identity claims: `:windows` (what
+      a browser presents without this option), `:macos`, `:linux`, or `:host`
+      for the platform the NIF was built for. It rewrites `navigator.platform`,
+      the client-hint platform and — unless `:user_agent` is given — the
+      User-Agent to that family's, so the page tells one story; the transport is
+      untouched.
+    * `:proxy` — proxy URL string, e.g. `"socks5://127.0.0.1:1080"`. A URL the
+      engine cannot parse or route comes back as
+      `{:error, %Obscurax.Error{kind: :invalid_proxy}}` instead of quietly
+      connecting directly.
     * `:user_agent` — custom User-Agent header
     * `:storage_dir` — directory for persistent storage
     * `:allow_file_access` — allow navigation to `file://` URLs, for local HTML
@@ -29,10 +38,13 @@ defmodule Obscurax.Browser do
 
   alias Obscurax.Nif
 
+  @stealth_platforms ~w(windows macos linux host)a
+
   @spec new(keyword()) :: {:ok, t()} | {:error, Obscurax.Error.t()}
   def new(opts \\ []) do
     opts_map = %{
       stealth: Keyword.get(opts, :stealth, false),
+      stealth_platform: stealth_platform!(Keyword.get(opts, :stealth_platform)),
       proxy: Keyword.get(opts, :proxy),
       user_agent: Keyword.get(opts, :user_agent),
       storage_dir: Keyword.get(opts, :storage_dir),
@@ -43,6 +55,19 @@ defmodule Obscurax.Browser do
       {:ok, ref} -> {:ok, %__MODULE__{ref: ref}}
       {:error, error} -> {:error, error}
     end
+  end
+
+  # Reject a typo here: the NIF parses the name with obscura's own FromStr and
+  # would report an internal error long after the caller made the mistake.
+  defp stealth_platform!(nil), do: nil
+
+  defp stealth_platform!(platform) when platform in @stealth_platforms,
+    do: Atom.to_string(platform)
+
+  defp stealth_platform!(other) do
+    raise ArgumentError,
+          "expected :stealth_platform to be one of #{inspect(@stealth_platforms)}, " <>
+            "got: #{inspect(other)}"
   end
 
   @spec new!(keyword()) :: t()

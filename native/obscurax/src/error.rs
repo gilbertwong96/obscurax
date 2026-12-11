@@ -41,6 +41,7 @@ fn kind_atom(kind: &str) -> Atom {
         "element_not_found" => atoms::element_not_found(),
         "no_page" => atoms::no_page(),
         "page_closed" => atoms::page_closed(),
+        "invalid_proxy" => atoms::invalid_proxy(),
         // "internal" and any unknown kind fall back to internal
         _ => atoms::internal(),
     }
@@ -50,6 +51,14 @@ impl ObscuraxError {
     pub fn internal(message: impl Into<String>) -> Self {
         ObscuraxError {
             kind: kind_atom("internal"),
+            message: message.into(),
+            context: ErrorContext::empty(),
+        }
+    }
+
+    pub fn invalid_proxy(message: impl Into<String>) -> Self {
+        ObscuraxError {
+            kind: kind_atom("invalid_proxy"),
             message: message.into(),
             context: ErrorContext::empty(),
         }

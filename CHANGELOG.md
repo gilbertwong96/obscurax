@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### Added
+
+- `Obscurax.Browser.new/1` takes `:stealth_platform` (`:windows`, `:macos`, `:linux`, or `:host`), the OS family the identity claims. It writes the family into `navigator.platform`, the client-hint platform and — unless `:user_agent` is given — the User-Agent, so a page sees one story. obscura's own switch lives in its stealth client behind the engine's `stealth` feature, which these NIFs do not build, so the identity is written onto the context instead. `:host` means the platform the NIF was built for, which for a precompiled binary is its release target.
+- An unparseable proxy is rejected by `Obscurax.Browser.new/1` with `{:error, %Obscurax.Error{kind: :invalid_proxy}}` and by `new!/1` with a raise. obscura v0.2.9 fails such a navigation instead of ignoring the proxy, but only once a request goes out; checking at construction names the option that is wrong.
+
 ### Changed
 
 - Upgraded the bundled browser engine to obscura v0.2.9 (135 upstream commits). `postMessage` with an omitted `targetOrigin` now reaches only a same-origin receiver, so a cross-origin `iframe.contentWindow.postMessage(data)` that used to arrive is dropped; the frame has to name the origin. `settle/2` commits a document navigation a timer queues while it pumps the event loop, where it used to return with the navigation still pending, so a page that reloads itself from `setTimeout` ends up on the URL it navigated to. `querySelector(":focus")` — and `wait_for_selector/3` with it — matches the focused element, `HTMLSelectElement.selectedOptions` reports the current selection, and XHR decodes `responseText` with the response charset rather than assuming UTF-8.

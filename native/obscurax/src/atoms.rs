@@ -18,6 +18,7 @@ rustler::atoms! {
     element_not_found,
     no_page,
     page_closed,
+    invalid_proxy,
     internal,
     url,
     method,
@@ -35,6 +36,7 @@ rustler::atoms! {
     user_agent,
     storage_dir,
     allow_file_access,
+    stealth_platform,
 }
 
 use rustler::{Encoder, Env, Term};
