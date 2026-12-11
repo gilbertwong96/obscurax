@@ -1,5 +1,18 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+
+- Upgraded the bundled browser engine to obscura v0.2.9 (135 upstream commits). `postMessage` with an omitted `targetOrigin` now reaches only a same-origin receiver, so a cross-origin `iframe.contentWindow.postMessage(data)` that used to arrive is dropped; the frame has to name the origin. `settle/2` commits a document navigation a timer queues while it pumps the event loop, where it used to return with the navigation still pending, so a page that reloads itself from `setTimeout` ends up on the URL it navigated to. `querySelector(":focus")` — and `wait_for_selector/3` with it — matches the focused element, `HTMLSelectElement.selectedOptions` reports the current selection, and XHR decodes `responseText` with the response charset rather than assuming UTF-8.
+- The cookie jar is bounded. A cookie whose name and value exceed 4096 bytes, or whose `Domain`/`Path` attribute exceeds 1024, is dropped instead of stored; a domain keeps at most 180 cookies and the jar at most 3300, shedding the oldest first. `Obscurax.CookieStore.get_all/1` therefore stops growing with a page that writes cookies in a loop.
+- An invalid proxy now fails the navigation with `{:error, %Obscurax.Error{kind: :navigation}}` instead of being ignored. obscura v0.2.8 dropped a proxy URL it could not parse and connected directly; v0.2.9 validates it while building the client, so `proxy: "socks5://127.0.0.1:abc"` reports `Invalid proxy URL: expected a proxy host and optional port` rather than going out unmasked.
+
+### Notes
+
+- The lockfile moves for the engine's own manifest: `serde_json` 1.0.150 → 1.0.157 for its RustSec advisories, and a new `foldhash`. deno_core stays on 0.412 and V8 on 150.4.0, so the NIF needed no source change.
+- Named browser identities arrived upstream in v0.2.9 as a `StealthPlatform` on the browser context. They are not bound here, so a browser still presents the Windows identity it always has.
+
 ## 0.3.2 - 2026-12-04
 
 ### Changed
