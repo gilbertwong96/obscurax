@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+### Changed
+
+- Upgraded the bundled browser engine to obscura v0.3.0 (144 upstream commits). `@font-face` rules in linked stylesheets now load, `FontFace.load()` settles and font set events fire, so a webfont a linked stylesheet declares is no longer skipped. Frame scripts and resources resolve against the document's base URL, deferred external classic scripts in a frame run before its `DOMContentLoaded`, and a fixed-position element keeps its viewport-relative offset while the page scrolls. `element.assignedSlot` reports the assigned slot and `navigator.mimeTypes[i].enabledPlugin` reports the owning plugin, where both were absent. DOM construction, layout and screenshot capture are faster throughout.
+
+### Notes
+
+- obscura v0.3.0 adds Android phone emulation — a 412 × 839 viewport, device scale 2.625, touch input — behind a new `Android` identity. Neither is bound here: `:stealth_platform` still accepts `:windows`, `:macos`, `:linux` and `:host`, because the identity alone would claim a phone while the page keeps a desktop viewport and no touch points.
+- CDP's `Page.navigate` now replies when the document commits rather than after the load event. `Obscurax.Page.goto/3` does not use that path — it calls `Page::navigate_with_wait(WaitUntil::Load)` — so it still returns after load.
+
 ## 0.3.3 - 2026-12-11
 
 ### Added
