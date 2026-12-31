@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.3.4 - 2026-12-31
+
 ### Changed
 
 - Upgraded the bundled browser engine to obscura v0.3.0 (144 upstream commits). `@font-face` rules in linked stylesheets now load, `FontFace.load()` settles and font set events fire, so a webfont a linked stylesheet declares is no longer skipped. Frame scripts and resources resolve against the document's base URL, deferred external classic scripts in a frame run before its `DOMContentLoaded`, and a fixed-position element keeps its viewport-relative offset while the page scrolls. `element.assignedSlot` reports the assigned slot, and `navigator.mimeTypes[i].enabledPlugin` reports the owning plugin where it used to be `null`.
