@@ -29,7 +29,7 @@ Obscurax drives a real JavaScript engine from Elixir — but not the way a WebDr
 - **Far smaller and faster than headless Chrome.** There is no browser process to launch or to pay for: obscura's own benchmarks put the engine at 30 MB of memory against Chrome's 200+ MB, and page loads at 51–85 ms against ~500–800 ms. See [Performance and footprint](#performance-and-footprint).
 - **No Rust toolchain required.** `rustler_precompiled` fetches a SHA-256-verified binary for your platform at compile time. Rust is only needed to build from source.
 - **Erlang-shaped API.** Every function returns `{:ok, value}` or `{:error, %Obscurax.Error{}}`; bang variants raise. You get predictable return values instead of a driver protocol.
-- **Structured errors you can pattern-match.** `%Obscurax.Error{kind: :element_not_found, message: "...", context: %{selector: "h1"}}` — `kind` is one of `:navigation`, `:js_eval`, `:timeout`, `:element_not_found`, `:no_page`, `:page_closed`, `:internal`, and `context` carries operation-specific details.
+- **Structured errors you can pattern-match.** `%Obscurax.Error{kind: :element_not_found, message: "...", context: %{selector: "h1"}}` — `kind` is one of `:navigation`, `:js_eval`, `:timeout`, `:element_not_found`, `:no_page`, `:page_closed`, `:invalid_proxy`, `:internal`, and `context` carries operation-specific details.
 - **Request interception is built in.** Pause, inspect, rewrite, mock, or block requests — the main document included — with `enable_interception/2` and a handler that returns a decision.
 - **Stealth mode** (opt-in) for detection-sensitive targets, plus **local file access** (opt-in) for testing HTML on disk.
 

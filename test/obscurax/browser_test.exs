@@ -92,6 +92,7 @@ defmodule Obscurax.BrowserTest do
     TestFixture.goto!(page)
 
     assert {:ok, "MacIntel"} = Page.evaluate(page, "navigator.platform")
+    assert {:ok, "macOS"} = Page.evaluate(page, "navigator.userAgentData.platform")
     assert {:ok, ua} = Page.evaluate(page, "navigator.userAgent")
     assert ua =~ "Macintosh"
   end

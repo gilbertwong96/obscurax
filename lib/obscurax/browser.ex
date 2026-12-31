@@ -9,12 +9,13 @@ defmodule Obscurax.Browser do
   ## Options
 
     * `:stealth` — enable stealth mode (default: `false`)
-    * `:stealth_platform` — the OS family the identity claims: `:windows` (what
-      a browser presents without this option), `:macos`, `:linux`, or `:host`
-      for the platform the NIF was built for. It rewrites `navigator.platform`,
-      the client-hint platform and — unless `:user_agent` is given — the
-      User-Agent to that family's, so the page tells one story; the transport is
-      untouched.
+    * `:stealth_platform` — the OS family the identity claims: `:windows` (the
+      family a browser without this option already claims), `:macos`, `:linux`,
+      or `:host` for the platform the NIF was built for. It rewrites
+      `navigator.platform`, the client-hint platform and — unless `:user_agent`
+      is given — the User-Agent to that family's. Passing `:user_agent` keeps
+      your UA while the platform follows this option, so supply a matching UA
+      if the page must tell one story. The transport is untouched.
     * `:proxy` — proxy URL string, e.g. `"socks5://127.0.0.1:1080"`. A URL the
       engine cannot parse or route comes back as
       `{:error, %Obscurax.Error{kind: :invalid_proxy}}` instead of quietly
